@@ -1,0 +1,307 @@
+/* ===== Font & Base ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f7fa;
+    color: #333333;
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Colour theme: blue #1b4f9c, orange #ff8c1a, light #f5f7fa */
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.6rem;
+    color: #1b4f9c;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-top: 0;
+    color: #1b4f9c;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+}
+
+
+/* ===== Header (Flexbox) ===== */
+header {
+    background-color: #1b4f9c;
+    color: #ffffff;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0.5rem 0 0 0;
+    padding: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.5rem 0.8rem;
+    display: block;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #ffffff;
+    color: #1b4f9c;
+}
+
+
+/* ===== Sections ===== */
+section {
+    padding: 3rem 5%;
+    max-width: 70rem;
+    margin: 0 auto;
+    animation: fadeIn 1s ease-in;
+}
+
+#about,
+#skills,
+#projects,
+#contact {
+    text-align: center;
+}
+
+
+/* ===== Hero (Flexbox) ===== */
+#hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;       /* mobile: text above image */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-text p {
+    max-width: 35rem;
+}
+
+/* Color-changing animated text */
+.role {
+    font-size: 1.8rem;
+    animation: colorChange 4s infinite;
+}
+
+.hero-image img {
+    width: 12rem;
+    height: 12rem;
+    border: 0.2rem solid #1b4f9c;
+    border-radius: 50%;
+    box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.25);
+    margin-top: 1.5rem;
+}
+
+
+/* ===== Grid (Skills and Projects) ===== */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;   /* mobile: one column */
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border: 0.1rem solid #dddddd;
+    border-radius: 0.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-0.5rem);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+
+/* ===== Buttons ===== */
+.btn,
+button {
+    background-color: #1b4f9c;
+    color: #ffffff;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.btn:hover,
+button:hover {
+    background-color: #ff8c1a;
+    transform: scale(1.1);
+}
+
+
+/* ===== Contact Form ===== */
+form {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border: 0.1rem solid #dddddd;
+    border-radius: 0.5rem;
+    max-width: 35rem;
+    margin: 0 auto;
+    text-align: left;
+
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 0.8rem;
+}
+
+input,
+textarea {
+    padding: 0.6rem;
+    margin-top: 0.3rem;
+    border: 0.1rem solid #cccccc;
+    border-radius: 0.3rem;
+}
+
+form button {
+    margin-top: 1.2rem;
+}
+
+
+/* ===== Footer (Flexbox) ===== */
+footer {
+    background-color: #1b4f9c;
+    color: #ffffff;
+    padding: 1rem 5%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+footer ul li a {
+    color: #ffffff;
+    margin: 0 0.6rem;
+    transition: color 0.3s;
+}
+
+footer ul li a:hover {
+    color: #ff8c1a;
+}
+
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes colorChange {
+    0%   { color: #1b4f9c; }
+    50%  { color: #ff8c1a; }
+    100% { color: #1b4f9c; }
+}
+
+
+/* ===== Tablet (768px and up) ===== */
+@media (min-width: 768px) {
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 1.9rem;
+    }
+
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    nav ul {
+        margin: 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;   /* two columns */
+    }
+
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+
+/* ===== Desktop (1024px and up) ===== */
+@media (min-width: 1024px) {
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    #hero {
+        flex-direction: row;          /* text left, image right */
+        justify-content: space-between;
+        text-align: left;
+    }
+
+    .hero-image img {
+        width: 18rem;
+        height: 18rem;
+        margin-top: 0;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr 1fr;   /* three columns */
+    }
+}
